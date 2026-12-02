@@ -24,6 +24,12 @@ const weather: WeatherData = {
     wind_speed_10m: 10,
     relative_humidity_2m: 62,
   },
+  daily: {
+    time: ["2025-01-01"],
+    temperature_2m_max: [28],
+    temperature_2m_min: [19],
+    weather_code: [1],
+  },
 };
 
 describe("useWeather", () => {
