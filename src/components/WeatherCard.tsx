@@ -7,7 +7,7 @@ interface WeatherCardProps {
 }
 
 export function WeatherCard({ data }: WeatherCardProps) {
-  const { location, current } = data;
+  const { location, current, daily } = data;
   const description = getWmoDescription(current.weather_code);
 
   return (
@@ -48,6 +48,40 @@ export function WeatherCard({ data }: WeatherCardProps) {
           {current.relative_humidity_2m}%
         </p>
       </div>
+
+      <section
+        className="mt-6 border-t pt-4"
+        aria-label={`Previsão de 7 dias para ${location.name}`}
+      >
+        <ol className="grid gap-2 text-sm text-gray-600">
+          {daily.time.map((date, index) => (
+            <li key={date} className="flex items-center justify-between gap-2">
+              <span className="font-medium text-gray-800">
+                {formatDay(date)}
+              </span>
+              <span
+                role="img"
+                aria-label={getWmoDescription(daily.weather_code[index])}
+              >
+                {getWmoEmoji(daily.weather_code[index])}
+              </span>
+              <span>
+                {formatTemperature(daily.temperature_2m_max[index], "C")} /{" "}
+                {formatTemperature(daily.temperature_2m_min[index], "C")}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
     </section>
   );
+}
+
+function formatDay(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("pt-BR", {
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    timeZone: "UTC",
+  });
 }
